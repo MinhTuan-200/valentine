@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title data-id="th-modified">Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* card chung */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 600px;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+    /* Thêm thuộc tính này để tránh card bị tràn màn hình khi thêm ảnh */
+    max-height: 90vh; 
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.signature {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer; /* Thêm con trỏ tay khi di chuột */
+}
+
+button:hover {
+    background: #ff1e4d;
+}
+
+/* nội dung bí mật */
+#secret {
+    display: none;
+}
+
+/* tim bay */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float linear infinite;
+}
+
+/* --- PHẦN THÊM MỚI CHO ẢNH (ALBUM) --- */
+.album-container {
+    margin-top: 15px;
+    border-top: 2px dashed #ffb7b2;
+    padding-top: 15px;
+    overflow-y: auto; /* Cho phép cuộn dọc */
+    max-height: 300px; /* Giới hạn chiều cao để không vỡ card */
+    
+    /* Dạng lưới 2 cột */
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 8px;
+}
+
+/* Tùy chỉnh thanh cuộn cho đẹp */
+.album-container::-webkit-scrollbar {
+    width: 6px;
+}
+.album-container::-webkit-scrollbar-thumb {
+    background-color: #ff4d6d;
+    border-radius: 10px;
+}
+
+.album-container img {
+    width: 100%;
+    height: 120px; /* Chiều cao cố định cho ảnh đều nhau */
+    object-fit: cover; /* Cắt ảnh vừa khung */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+/* ------------------------------------- */
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:scale(0.9);}
+    to {opacity:1; transform:scale(1);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card" id="letter">
+
+<h1>💌 Gửi ebe của a 💌</h1>
+
+<p>
+Ngày Valentine hôm nay rất đặc biệt khi a không thể bên cạnh bé, a gửi bé cái này nhaaaaa
+</p>
+
+<div class="signature">
+Người gửi: HMT 💖
+</div>
+
+<button onclick="openSecret()">Bấm vào đây 💕</button>
+
+</div>
+
+<div class="card" id="secret">
+
+<h1>❤️ Điều a muốn nói ❤️</h1>
+
+<p style="font-size:22px; font-weight:bold;">
+Ngày Valentine hôm nay , a không thể ở bên ebe được trọn vẹn , a viết những lời này để chia sẻ lời chúc yêu thương của a đến ebe . 
+Ngày tình yêu 14/2 a xin dành lời chúc tốt đẹp nhất tới ebe iu của a , người mà abe iuuuu nhất là người quan trọng của cuộc đời a , 
+mong rằng ebe ngày càng iu abe hơn và nó sẽ giúp ebe xoá tan đi mọi thứ bùn phiền và lắng nghe iu thương abe hơn nhaa , 
+cảm ơn ebe vì đã đến bên a , a hy vọng chúng ta sẽ bên nhau thật thật lâu đến cuối con đường 💖💖💖
+</p>
+
+</div>
+
+<script>
+
+function openSecret(){
+    document.getElementById("letter").style.display = "none";
+    document.getElementById("secret").style.display = "block";
+}
+
+// tim bay
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+
+</body></html>
